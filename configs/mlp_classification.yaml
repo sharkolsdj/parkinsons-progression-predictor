@@ -1,0 +1,30 @@
+# Hyperparameters for BiomarkerMLP — Task 1: Diagnostic Classification
+
+model:
+  type: BiomarkerMLP
+  n_classes: 4            # PD / HC / prodromal / genetic
+  hidden_sizes: [256, 128, 64]
+  dropout: 0.3
+
+training:
+  n_splits: 5
+  n_epochs: 120
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 15
+  random_seed: 42
+
+data:
+  imputation: mice         # multiple imputation by chained equations
+  scaler: standard
+  features:
+    clinical: [updrs_total, moca, scopa_aut, rbd_score]
+    biomarkers: [csf_asyn, csf_abeta, csf_tau, nfl_plasma]
+    imaging: [dat_caudate_l, dat_caudate_r, dat_putamen_l, dat_putamen_r]
+    genetic: [lrrk2_status, gba_status, snca_status, prs_score]
+
+evaluation:
+  primary_metric: macro_f1
+  secondary_metric: auc_roc
+  label_names: [PD, HC, prodromal, genetic]
